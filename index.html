@@ -84,8 +84,8 @@
 <section id="maps">
   <h2 > Maps 
   <h2 class="subh2">
-Everyone loves a good map! My geospatial algorithm matches voting precincts with college campuses using shapefiles. By leveraging student location data (latitude and longitude), we identify which precincts intersect, overlap, or surround each campus, facilitating campus specific targetting and statistical aggregation.</br></br>
-Every campus is connected through official <a href="https://nces.ed.gov/ipeds">IPEDS</a> identifiers, ensuring data accuracy across our entire national database. While our interactive map showcases select campuses, our proprietary algorithm processes data for thousands of schools nationwide, handling complex scenarios like multi-campus precincts and low-voter areas with sophisticated edge-case logic.
+Everyone loves a good map! My geospatial algorithm uses shapefiles and student location data to find which voting precincts overlap or surround each college campus. That lets us target and report results campus by campus.</br></br>
+Each campus is tied to its official <a href="https://nces.ed.gov/ipeds">IPEDS</a> ID for accuracy. The map below shows a few campuses, but the algorithm covers thousands nationwide and handles tricky cases like precincts shared by several campuses and areas with very few voters.
   </h2>  
 <div style="position: relative; width: 940px; margin: 40px auto; border: 2px solid #00FF41; border-radius: 8px; overflow: hidden; box-shadow: 0 0 20px rgba(0, 255, 65, 0.3);">
   <iframe 
@@ -102,8 +102,8 @@ Every campus is connected through official <a href="https://nces.ed.gov/ipeds">I
 <section id="data-pipelines">
   <h2>Data Pipelines</h2>
   <h2 class="subh2">
-    Everyone loves a good piping! Copper CRM and EveryAction don't natively integrate, so I built a custom data pipeline to connect them. I created multiple python scripts that automatically mirror data between the systems—so regardless of where a record originates, it populates in both places and stays synchronized in real-time.</br></br>
-    The pipeline pulls data from multiple sources: Copper, EveryAction, and Google Sheets all flow into BigQuery, which serves as the central hub. From there, the data syncs back out to both systems, keeping everything in sync. This eliminates manual data entry, reduces errors, and ensures the team always has access to complete, up-to-date supporter records across all platforms.
+    Everyone loves good plumbing! Copper CRM and EveryAction don't integrate natively, so I built a pipeline to connect them. Python scripts mirror records between the two systems, so no matter where a record starts, it shows up in both and stays in sync in real time.</br></br>
+    Copper, EveryAction, and Google Sheets all feed into BigQuery as the central hub, and updates sync back out to both systems. The result: no manual data entry, fewer errors, and complete, up-to-date supporter records everywhere..
 <div style=  "display: flex; justify-content: center; width: 100%; overflow-x: auto;margin: 40px auto;">
   <pre class="mermaid">
 %%{init: {"theme": "base", "flowchart": {"useMaxWidth": false, "htmlLabels": true, "rankSpacing": 250, "nodeSpacing": 250}, "themeVariables": {"darkMode": true, "background": "#0D0208", "primaryColor": "#0D0208", "primaryTextColor": "#00FF41", "primaryBorderColor": "#00FF41", "lineColor": "#008F11", "secondaryColor": "#0D0208", "tertiaryColor": "#0D0208", "clusterBkg": "#0D0208", "clusterBorder": "#008F11", "nodeBorder": "#00FF41", "mainBkg": "#0D0208", "titleColor": "#00FF41", "edgeLabelBackground": "#0D0208", "fontFamily": "Futura, sans-serif", "fontSize": 48}}}%%
@@ -142,7 +142,9 @@ flowchart LR
 <section id="voter-targeting">
   <h2>Voter Targeting</h2>
   <h2 class="subh2">
-After knocking on kajillions of doors as a canvasser, I became increasingly interested with each knock in the data that determined which voters I was talking to. Now, I get to make the lists! Muahahaha!<br><br>And, now I know that it's a balance of resources and objectives. Many organizations think voter registration via text is a waste of resources, but with smart targeting and capture tools like Rock the Vote (RTV), we can contact the voters most likely to need updating or re-registering and track our results to calculate cost per registration.<br><br>The cost per registration for this universe was around $23, and that's just the submissions we can link back to records. We do gather more, but not all submissions linked to this campaign (via UTM codes) can be linked to specific text records. If the name they used to register is different than the one on file, or if they didn't use a phone number on their registration, we can't link it. Some people also get the text and register on the state's site or a privacy setting blocks the UTMs.  Those records can be loosely correlated with a voter file field like voter_registration_date, but not all states and counties update that field consistently.
+After knocking on kajillions of doors as a canvasser, I got curious about the data behind who I was talking to. Now I get to make the lists! Muahahaha!<br><br>
+Good targeting balances resources and goals. Many organizations see voter registration by text as a waste of money. But with smart targeting and tools like Rock the Vote (RTV), we can reach the voters most likely to need to register or update their registration, then track results to calculate cost per registration.<br><br>
+This universe cost about $23 per registration, and that only counts submissions we could link back to a texted record. The true number is likely lower. Some people register under a different name or without their phone number, register directly on the state's site, or have privacy settings that block UTM tracking. We can loosely match some of them using voter file registration dates, but not every state and county updates that field consistently.
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
@@ -517,8 +519,8 @@ and cell not in (select phone_number from removals)  -- removes the tagged folx
 <section id="performance-analytics">
   <h2>Performance Analytics</h2>
   <h2 class="subh2">
-    This section pulls together performance data from our texting platform, voter registration platform, the voterfile,  to measure efficency.  I am familiar with multiple visualization/dashboarding strategies including python, HEX, Google Data Studio, Looker, and custom google sheet programming. </br> </br>  
-    Here's how the summer VR universe performed across our five target buckets. Cost per registration ranged from as low as $12.59 for movers to $65.24 for campus VAP — a reminder that not all universes are created equal, and targeting strategy has real budget implications.
+    This table combines data from our texting platform, voter registration platform, and the voter file to measure efficiency. I can build dashboards in Python, Claude, Hex, Goodgle Data Studio, and custom Google Sheets. </br> </br>  
+    Here's how the summer VR universe performed across five target buckets. Cost per registration ranged from $12.59 (we were able to eventually get this down to under $8 for this audience bucket!) for movers to $65.24 for unregistered campus records. Not all universes are created equal, and targeting choices have real budget impact.
   </h2>
 
   <div style="width: 100%; overflow-x: auto; margin: 40px auto;">
@@ -571,9 +573,7 @@ and cell not in (select phone_number from removals)  -- removes the tagged folx
   </div>
 </section>
 <h2 class="subh2" style="margin-top: 60px;">
-    Many folx worry that SMS voter registration will register the 'wrong' voters.. Below we are analyzing the partisanship score distribution for completed voter 
-    registrations. As we can see, most of all completions come from the highest partisanship bracket (91+), 
-    suggesting our C3 compliant targeting is effectively reaching the most important segment of the electorate.
+    Many folx worry that SMS voter registration will register the "wrong" voters. The chart below shows partisanship scores for completed registrations. About 6 in 10 came from the highest bracket (91+), so our c3-compliant targeting is reaching our highest-priority voters.
     
   </h2>
 
@@ -667,10 +667,13 @@ and cell not in (select phone_number from removals)  -- removes the tagged folx
 <section id="scott">
   <h2>About Scott</h2>
   <h2 class="subh2">
-    Scott has been organizing for over 20 years. He started in politics at 18 as a paid petitioner, then spent years canvassing and organizing around Cincinnati, Ohio.<br><br>
-    From there, he worked as a Canvass Director at Fieldworks and eventually became the National IE Field Director at Community Outreach Group (now Scale to Change), which ran the field for Planned Parenthood as its in-house vendor. In 2020, he switched from field to digital, running the Sierra Club's Digital Distributed organizing program during the pandemic, helping thousands of volunteers write letters, make calls, and send texts from home.<br><br>
-    In 2021, he took a data job at For Our Future to learn more about the work and systems behind the scenes. After the 2022 midterms, he went back to school to fill in knowledge gaps, learning Python, SQL, and web development through a data science program at LA City College.<br><br>
-    Today, he's Director of Engineering and Analytics at NextGen America, working on targeting, program analytics, and data pipelines. Outside of work, he's got a partner 🏳️‍🌈 of 11 years, two Shiba Inus, loves hot yoga, Lagree, and video games. 🎮
+    Scott has been organizing for 20+ years. He started at 18 as a paid petitioner, then spent years canvassing and organizing around Cincinnati, Ohio.
+
+He went on to be a Canvass Director at Fieldworks, then National IE Field Director at Community Outreach Group (now Scale to Change), Planned Parenthood's in-house field vendor. In 2020, he moved from field to digital, running the Sierra Club's distributed organizing program during the pandemic and helping thousands of volunteers write letters, make calls, and send texts from home.
+
+In 2021, he joined For Our Future in a data role to learn the systems behind the work. After the 2022 midterms, he went back to school and studied Python, SQL, and web development in LA City College's data science program.
+
+Today, he's Director of Engineering and Analytics at NextGen America, working on targeting, program analytics, and data pipelines. Outside of work, he loves his partner 🏳️‍🌈 of 11 years, their two Shiba Inus, hot yoga, Lagree, and video games. 🎮
   </h2>
 </section>
 
