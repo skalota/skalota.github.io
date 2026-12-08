@@ -69,6 +69,7 @@
 <div class="nav-buttons">
   <button onclick="document.getElementById('maps').scrollIntoView()">Maps</button>
   <button onclick="document.getElementById('data-pipelines').scrollIntoView()">Data Pipelines</button>
+  <button onclick="document.getElementById('ai-analysis').scrollIntoView()">AI Analysis</button>
   <button onclick="document.getElementById('voter-targeting').scrollIntoView()">Voter Targeting</button>
   <button onclick="document.getElementById('performance-analytics').scrollIntoView()">Performance Analytics</button>
   <button onclick="document.getElementById('scott').scrollIntoView()">Scott</button>
@@ -158,6 +159,18 @@ flowchart LR
   .mermaid text {    text-anchor: middle !important;    dominant-baseline: middle !important;  }
 </style>
 </section>  <!-- Added closing tag --><script type="module">    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10.9.6/dist/mermaid.esm.min.mjs';    mermaid.initialize({ startOnLoad: true });</script>
+
+<section id="ai-analysis">
+  <h2>AI Analysis</h2>
+  <h2 class="subh2">
+    Everyone loves a good hot take! Can an LLM tell what a streamer thinks about politics, not just what they're watching? A lot of Twitch is reaction content, so a streamer playing a clip of a politician isn't sharing that politician's views. I built a pipeline that pulls Twitch VOD transcripts, finds the political moments, and has Claude score the streamer's <i>own</i> reaction on four issue axes. It then rolls thousands of 45-second clips up into per-streamer profiles with confidence intervals.</br></br>
+    Across 6,145 political clips from 279 streamers, openly political streamers landed where you'd expect relative to each other, with intervals that don't overlap. The data also caught its own bugs: the keyword filter was matching "I woke up," and a save step was quietly counting early results six times. Only streamers whose politics are their public brand are named; everyone else is anonymized.
+  </h2>
+  <div style="width: 940px; max-width: 100%; margin: 40px auto; border: 2px solid #00FF41; border-radius: 8px; overflow: hidden; box-shadow: 0 0 20px rgba(0, 255, 65, 0.3);">
+    <img src="stance_profiles.png" alt="Dot plot of estimated political stance for 23 streamers on a 0 (right) to 100 (left) scale, with 95% intervals. HasanAbi scores 79.7, Asmongold 56.6, and AgendaFreeTV 26.0; the other 20 streamers are anonymized." style="display: block; width: 100%; height: auto;">
+  </div>
+  <a class="code-link" href="https://github.com/skalota/stream-stance" target="_blank" rel="noopener">View the code on GitHub →</a>
+</section>
 
 <section id="voter-targeting">
   <h2>Voter Targeting</h2>
