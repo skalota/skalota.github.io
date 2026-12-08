@@ -37,6 +37,24 @@
     font-weight: bold;
   }
   a {    color: #00FF11;  }    a:hover {    color: #008F11;  }
+  .code-link {
+    display: block;
+    width: fit-content;
+    margin: 0 auto 40px;
+    padding: 10px 22px;
+    border: 2px solid #00FF41;
+    border-radius: 8px;
+    font-family: 'Futura', sans-serif;
+    font-weight: bold;
+    font-size: 20px;
+    text-decoration: none;
+    color: #00FF41;
+    box-shadow: 0 0 12px rgba(0, 255, 65, 0.3);
+  }
+  .code-link:hover {
+    color: #0D0208;
+    background-color: #00FF41;
+  }
 
 </style>
 
@@ -96,13 +114,14 @@ Each campus is tied to its official <a href="https://nces.ed.gov/ipeds">IPEDS</a
   </iframe>
   <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 255, 65, 0.12); mix-blend-mode: color; pointer-events: none;"></div>
 </div>
+<a class="code-link" href="https://github.com/skalota/campus-precinct-mapping" target="_blank" rel="noopener">View the code on GitHub →</a>
 
 </section>
 
 <section id="data-pipelines">
   <h2>Data Pipelines</h2>
   <h2 class="subh2">
-    Everyone loves good plumbing! Copper CRM and EveryAction don't integrate natively, so I built a pipeline to connect them. Python scripts mirror records between the two systems, so no matter where a record starts, it shows up in both and stays in sync in real time.</br></br>
+    Everyone loves good plumbing! Copper CRM and EveryAction don't integrate natively, so I built a pipeline to connect them. Python scripts mirror records between the two systems, so no matter where a record starts, it shows up in both and stays in sync automatically, with updates running from every few hours to nightly.</br></br>
     Copper, EveryAction, and Google Sheets all feed into BigQuery as the central hub, and updates sync back out to both systems. The result: no manual data entry, fewer errors, and complete, up-to-date supporter records everywhere..
 <div style=  "display: flex; justify-content: center; width: 100%; overflow-x: auto;margin: 40px auto;">
   <pre class="mermaid">
@@ -123,7 +142,8 @@ flowchart LR
     EA <-->|Bidirectional Sync| PYSCRIPTS
     PYSCRIPTS <-->|Standardize & Store Data| BQ
   </pre>
-</div> 
+</div>
+<a class="code-link" href="https://github.com/skalota/copper-everyaction-sync" target="_blank" rel="noopener">View the code on GitHub →</a>
 
 <style>
   .mermaid svg {
