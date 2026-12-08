@@ -108,7 +108,6 @@ The fun part is the edge cases:</br>
 &bull; <b>Dorms just over the line:</b> precinct lines don't follow campus lines, so a precinct where more than 60% of voters are 18–29 counts as on campus, even if its voters sit just outside the boundary.</br>
 &bull; <b>Student neighborhoods near campus:</b> plenty of students live near campus but not on it, like fraternity row or the cheap apartments down the street. So the algorithm does a 1.5-mile buffer sweep around each campus and pulls in any precinct with a high concentration of youth registrations.</br>
 &bull; <b>Campuses that matched no one:</b> at first these looked like broken data. Most turned out to be rural or commuter schools with no registered voters nearby, so they get geocoded from their street address and searched with a wider radius.</br>
-&bull; <b>Every school gets a number:</b> if a campus has no clear on-campus precinct, its most student-heavy neighbor is promoted, so reports stay consistent across schools.</br>
 &bull; <b>Messy real-world data:</b> broken campus shapes are repaired automatically, and tens of millions of voter records are processed a few states at a time so the job fits in memory.</br></br>
 The map below shows a few campuses, but the algorithm covers thousands nationwide.
   </h2>  
