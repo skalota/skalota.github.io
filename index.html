@@ -103,8 +103,14 @@
 <section id="maps">
   <h2 > Maps 
   <h2 class="subh2">
-Everyone loves a good map! My geospatial algorithm uses shapefiles and student location data to find which voting precincts overlap or surround each college campus. That lets us target and report results campus by campus.</br></br>
-Each campus is tied to its official <a href="https://nces.ed.gov/ipeds">IPEDS</a> ID for accuracy. The map below shows a few campuses, but the algorithm covers thousands nationwide and handles tricky cases like precincts shared by several campuses and areas with very few voters.
+Everyone loves a good map! Youth organizing happens campus by campus, but votes are counted precinct by precinct, and precinct lines ignore campus lines. Nobody publishes a campus-to-precinct map, so I built one. My geospatial algorithm matches the registration addresses of registered 18–29 year olds against the boundaries of ~5,700 colleges, each tied to its official <a href="https://nces.ed.gov/ipeds">IPEDS</a> ID, to find which precincts sit on or around each campus. That lets us set goals and report results school by school.</br></br>
+The fun part is the edge cases:</br>
+&bull; <b>Dorms just over the line:</b> precinct lines don't follow campus lines, so a precinct where more than 60% of voters are 18–29 counts as on campus, even if its voters sit just outside the boundary.</br>
+&bull; <b>Student neighborhoods near campus:</b> plenty of students live near campus but not on it, like fraternity row or the cheap apartments down the street. So the algorithm does a 1.5-mile buffer sweep around each campus and pulls in any precinct with a high concentration of youth registrations.</br>
+&bull; <b>Campuses that matched no one:</b> at first these looked like broken data. Most turned out to be rural or commuter schools with no registered voters nearby, so they get geocoded from their street address and searched with a wider radius.</br>
+&bull; <b>Every school gets a number:</b> if a campus has no clear on-campus precinct, its most student-heavy neighbor is promoted, so reports stay consistent across schools.</br>
+&bull; <b>Messy real-world data:</b> broken campus shapes are repaired automatically, and tens of millions of voter records are processed a few states at a time so the job fits in memory.</br></br>
+The map below shows a few campuses, but the algorithm covers thousands nationwide.
   </h2>  
 <div style="position: relative; width: 940px; margin: 40px auto; border: 2px solid #00FF41; border-radius: 8px; overflow: hidden; box-shadow: 0 0 20px rgba(0, 255, 65, 0.3);">
   <iframe 
